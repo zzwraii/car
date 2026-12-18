@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоШер — Каршеринг в Красноярске</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- ✅ Подключение внешнего CSS -->
+    <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">
+                    <div class="logo-icon">🚗</div>
+                    АвтоШер
+                </a>
+                <div class="nav-links">
+                    <a href="#cars">Автомобили</a>
+                    <a href="#how">Как это работает</a>
+                    <a href="#pricing">Тарифы</a>
+                    <a href="#zones">Зоны и парковки</a>
+                    <a href="#reviews">Отзывы</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#contacts">Контакты</a>
+                </div>
+                <div class="nav-actions">
+                    <span class="nav-phone">+7 (391) 200-00-00</span>
+                    <button class="btn btn-outline btn-sm" data-action="toggleChat" style="margin-right: 8px;">
+    💬 Поддержка
+</button>
+                    <button class="btn btn-outline btn-sm guest-only" id="loginBtn" data-action="openModal login">Войти</button>
+                    <button class="btn btn-primary btn-sm guest-only" id="regBtn" data-action="openModal register">Регистрация</button>
+                    <div class="user-menu-container auth-only hidden" id="userMenuContainer">
+                        <button class="user-btn" data-action="toggleUserDropdown">
+                            <span class="user-avatar-small" id="userAvatarHeader">U</span>
+                            <span class="user-name-display" id="userNameHeader">Гость</span>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#" data-action="openDashboard profile;toggleUserDropdown">👤 Личный кабинет</a>
+                            <a href="#" data-action="openDashboard bookings;toggleUserDropdown">📋 Мои поездки</a>
+                            <a href="#" data-action="openDashboard newbook;toggleUserDropdown">🚗 Забронировать</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" data-action="logout" style="color:var(--danger)">🚪 Выйти</a>
+                        </div>
+                    </div>
+                </div>
+                <button class="hamburger" id="hamburger" data-action="toggleMobile">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#cars" data-action="closeMobile">Автомобили</a>
+        <a href="#how" data-action="closeMobile">Как это работает</a>
+        <a href="#pricing" data-action="closeMobile">Тарифы</a>
+        <a href="#zones" data-action="closeMobile">Зоны и парковки</a>
+        <a href="#reviews" data-action="closeMobile">Отзывы</a>
+        <a href="#faq" data-action="closeMobile">FAQ</a>
+        <a href="#contacts" data-action="closeMobile">Контакты</a>
+        <a href="tel:+73912000000">📞 +7 (391) 200-00-00</a>
+        <button class="btn btn-primary guest-mobile-btn" data-action="openModal register;closeMobile">Зарегистрироваться</button>
+        <button class="btn btn-outline auth-mobile-btn hidden" data-action="openDashboard;closeMobile">Личный кабинет</button>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Каршеринг в <span>Красноярске</span> — ваш автомобиль за минуту</h1>
+                    <p>Арендуйте автомобиль поминутно, почасово или на сутки. Бензин, страховка и парковка уже включены. Просто откройте приложение и поезжайте!</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-accent pulse" id="heroCtaBtn" data-action="handleHeroCta">Начать поездку</button>
+                        <a href="#cars" class="btn btn-outline" style="border-color: rgba(255,255,255,0.3); color: white;">Выбрать авто</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><div class="hero-stat-number">500+</div><div class="hero-stat-label">Автомобилей</div></div>
+                        <div class="hero-stat"><div class="hero-stat-number">50 000+</div><div class="hero-stat-label">Клиентов</div></div>
+                        <div class="hero-stat"><div class="hero-stat-number">8 ₽</div><div class="hero-stat-label">от за минуту</div></div>
+                        <div class="hero-stat"><div class="hero-stat-number">24/7</div><div class="hero-stat-label">Поддержка</div></div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-car-container">
+                        <!-- ✅ Заменено эмодзи на картинку -->
+                        <img src="/static/img/car-hero.png" alt="Автомобиль каршеринга" class="hero-car-img">
+
+                        <div class="hero-badge" style="top: 20px; right: -10px; animation-delay: 0.5s;">
+                            <div class="hero-badge-icon green">✓</div>
+                            <div>
+                                <div class="hero-badge-text">Бензин включён</div>
+                                <div class="hero-badge-sub">Не нужно платить</div>
+                            </div>
+                        </div>
+                        <div class="hero-badge" style="bottom: 30px; left: -10px; animation-delay: 1s;">
+                            <div class="hero-badge-icon blue">🛡</div>
+                            <div>
+                                <div class="hero-badge-text">Полная страховка</div>
+                                <div class="hero-badge-sub">КАСКО + ОСАГО</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING BAR -->
+    <div class="container">
+        <div class="booking-bar fade-in">
+            <form class="booking-bar-form" data-submit="quickBooking">
+                <div class="form-group">
+                    <label>Тип поездки</label>
+                    <select id="tripType">
+                        <option value="minute">Поминутно</option>
+                        <option value="hour">Почасово</option>
+                        <option value="day">На сутки</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Класс авто</label>
+                    <select id="carClass">
+                        <option value="economy">Эконом</option>
+                        <option value="comfort">Комфорт</option>
+                        <option value="business">Бизнес</option>
+                        <option value="premium">Премиум</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Дата начала</label>
+                    <input type="date" id="startDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Район Красноярска</label>
+                    <select id="district">
+                        <option value="">Выберите район</option>
+                        <option value="center">Центр</option>
+                        <option value="soviet">Советский</option>
+                        <option value="kirov">Кировский</option>
+                        <option value="lenin">Ленинский</option>
+                        <option value="oktyabr">Октябрьский</option>
+                        <option value="sverdlov">Свердловский</option>
+                        <option value="zhelezn">Железнодорожный</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">🔍 Найти авто</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADVANTAGES -->
+    <section class="section advantages" id="advantages">
+        <div class="container">
+            <h2 class="section-title fade-in">Почему выбирают нас</h2>
+            <p class="section-subtitle fade-in">Всё, что нужно для комфортной поездки — уже включено</p>
+            <div class="advantages-grid">
+                <div class="advantage-card fade-in"><div class="advantage-icon">⛽</div><h3>Топливо включено</h3><p>Бензин уже в стоимости аренды. Заправляйтесь с нашей топливной картой бесплатно</p></div>
+                <div class="advantage-card fade-in"><div class="advantage-icon">🛡️</div><h3>Полная страховка</h3><p>КАСКО и ОСАГО включены в тариф. Вы защищены на каждой поездке</p></div>
+                <div class="advantage-card fade-in"><div class="advantage-icon">🅿️</div><h3>Бесплатная парковка</h3><p>Паркуйтесь бесплатно на муниципальных парковках Красноярска</p></div>
+                <div class="advantage-card fade-in"><div class="advantage-icon">📱</div><h3>Всё через приложение</h3><p>Откройте авто со смартфона, управляйте поездкой в пару тапов</p></div>
+                <div class="advantage-card fade-in"><div class="advantage-icon">🧹</div><h3>Чистые автомобили</h3><p>Регулярная мойка и дезинфекция. Каждый автомобиль — как новый</p></div>
+                <div class="advantage-card fade-in"><div class="advantage-icon">🔧</div><h3>Техподдержка 24/7</h3><p>Наша служба поддержки работает круглосуточно и всегда на связи</p></div>
+                <div class="advantage-card fade-in"><div class="advantage-icon">💳</div><h3>Удобная оплата</h3><p>Привяжите карту и платите автоматически. Без наличных и очередей</p></div>
+                <div class="advantage-card fade-in"><div class="advantage-icon">🎁</div><h3>Бонусная программа</h3><p>Накапливайте баллы за каждую поездку и обменивайте на бесплатные минуты</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARS CATALOG -->
+<section class="section" id="cars">
+    <div class="container">
+        <h2 class="section-title fade-in">Наши автомобили</h2>
+        <p class="section-subtitle fade-in">Выберите подходящий автомобиль для вашей поездки</p>
+        <div class="cars-filter fade-in">
+            <button class="filter-btn active" data-action="filterCars all">Все</button>
+            <button class="filter-btn" data-action="filterCars economy">Эконом</button>
+            <button class="filter-btn" data-action="filterCars comfort">Комфорт</button>
+            <button class="filter-btn" data-action="filterCars business">Бизнес</button>
+            <button class="filter-btn" data-action="filterCars premium">Премиум</button>
+        </div>
+        <!-- Карточки автомобилей рендерит static/js/ui/cars-ui.js из GET /api/cars (единый источник правды). -->
+        <!-- Car cards are rendered by static/js/ui/cars-ui.js from GET /api/cars (single source of truth). -->
+        <div class="cars-grid" id="carsGrid">
+            <p class="cars-loading">Загрузка автопарка…</p>
+        </div>
+    </div>
+</section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how-it-works" id="how">
+        <div class="container">
+            <h2 class="section-title fade-in">Как это работает</h2>
+            <p class="section-subtitle fade-in">Четыре простых шага до вашей поездки</p>
+            <div class="steps-grid">
+                <div class="step-card fade-in"><div class="step-number">1</div><h3>Зарегистрируйтесь</h3><p>Загрузите паспорт и водительское удостоверение. Верификация за 5 минут</p></div>
+                <div class="step-card fade-in"><div class="step-number">2</div><h3>Найдите авто</h3><p>Откройте карту в приложении и выберите ближайший свободный автомобиль</p></div>
+                <div class="step-card fade-in"><div class="step-number">3</div><h3>Откройте и поезжайте</h3><p>Разблокируйте авто через приложение. Ключи уже внутри. Просто садитесь и езжайте!</p></div>
+                <div class="step-card fade-in"><div class="step-number">4</div><h3>Завершите поездку</h3><p>Припаркуйтесь в разрешённой зоне и нажмите «Завершить». Оплата спишется автоматически</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <h2 class="section-title fade-in">Тарифы</h2>
+            <p class="section-subtitle fade-in">Выберите подходящий тариф для вашей поездки</p>
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in">
+                    <div class="pricing-icon">⏱️</div>
+                    <h3>Поминутный</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem;">От 8 до 35 ₽/мин</p>
+                    <div class="price">8-35 ₽ <small>/ мин</small></div>
+                    <ul class="pricing-features">
+                        <li>Зависит от класса авто</li>
+                        <li>Бензин включён</li>
+                        <li>Страховка включена</li>
+                        <li>Бесплатная парковка</li>
+                        <li>Без залога</li>
+                    </ul>
+                    <button class="btn btn-outline pricing-select-btn auth-only hidden" data-action="selectTariffFromPricing minute">Выбрать этот тариф</button>
+                    <div class="guest-message guest-only">
+                        <a data-action="openModal login">Войдите</a> или <a data-action="openModal register">зарегистрируйтесь</a>, чтобы выбрать тариф
+                    </div>
+                </div>
+                <div class="pricing-card featured fade-in">
+                    <div class="pricing-icon">🕐</div>
+                    <h3>Пакет 2 часа</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Выгоднее на 15-20%</p>
+                    <div class="price">390-1 680 ₽</div>
+                    <ul class="pricing-features">
+                        <li>Фиксированная цена</li>
+                        <li>Бензин включён</li>
+                        <li>Страховка включена</li>
+                        <li>20 км включено</li>
+                        <li>Бонусные баллы ×2</li>
+                    </ul>
+                    <button class="btn btn-primary pricing-select-btn auth-only hidden" data-action="selectTariffFromPricing hour">Выбрать этот тариф</button>
+                    <div class="guest-message guest-only">
+                        <a data-action="openModal login">Войдите</a> или <a data-action="openModal register">зарегистрируйтесь</a>, чтобы выбрать тариф
+                    </div>
+                </div>
+                <div class="pricing-card fade-in">
+                    <div class="pricing-icon">📅</div>
+                    <h3>Суточный</h3>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Максимальная выгода</p>
+                    <div class="price">2 100-9 200 ₽</div>
+                    <ul class="pricing-features">
+                        <li>Фиксированная цена за 24ч</li>
+                        <li>Бензин включён</li>
+                        <li>Страховка включена</li>
+                        <li>200 км включено</li>
+                        <li>Бонусные баллы ×3</li>
+                        <li>Доставка авто</li>
+                    </ul>
+                    <button class="btn btn-outline pricing-select-btn auth-only hidden" data-action="selectTariffFromPricing day">Выбрать этот тариф</button>
+                    <div class="guest-message guest-only">
+                        <a data-action="openModal login">Войдите</a> или <a data-action="openModal register">зарегистрируйтесь</a>, чтобы выбрать тариф
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title fade-in">Отзывы клиентов</h2>
+            <p class="section-subtitle fade-in">Что говорят наши пользователи о сервисе</p>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Пользуюсь АвтоШер уже полгода — это невероятно удобно! Машины всегда чистые, бензин полный.»</p>
+                    <div class="review-author"><div class="review-avatar">АК</div><div><div class="review-name">Алексей Козлов</div><div class="review-date">15 марта 2026</div></div></div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Отличный сервис! Брала машину на выходные — всё прошло идеально.»</p>
+                    <div class="review-author"><div class="review-avatar">МС</div><div><div class="review-name">Мария Смирнова</div><div class="review-date">2 апреля 2026</div></div></div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Пересел с такси на каршеринг — экономлю до 40% на поездках по городу.»</p>
+                    <div class="review-author"><div class="review-avatar">ДВ</div><div><div class="review-name">Дмитрий Волков</div><div class="review-date">18 апреля 2026</div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZONES WITH INTERACTIVE MAP -->
+    <section class="section zones" id="zones">
+        <div class="container">
+            <h2 class="section-title fade-in">Карта покрытия, парковки и зоны</h2>
+            <p class="section-subtitle fade-in">Пункты возврата автомобиля во всех районах Красноярска и ограничения движения</p>
+
+            <!-- Filter Buttons Bar -->
+            <p class="zones-demo-note">Учебная карта: границы и бесплатные парковки показаны как примеры. Условия, доступность мест и правила оператора требуют подтверждения.</p>
+            <div class="zones-filter-bar fade-in">
+                <button class="zone-filter-btn active" data-layer="all" data-action="setZoneFilter all">
+                    <span>🌐 Все слои</span>
+                </button>
+                <button class="zone-filter-btn btn-prohibited" data-layer="prohibited" data-action="setZoneFilter prohibited">
+                    <span>⛔ Где нельзя ездить</span>
+                    <span class="zone-filter-count">4 зоны</span>
+                </button>
+                <button class="zone-filter-btn btn-parking" data-layer="parking" data-action="setZoneFilter parking">
+                    <span>🅿️ Бесплатные парковки</span>
+                    <span class="zone-filter-count">11 точек</span>
+                </button>
+                <button class="zone-filter-btn" data-layer="collection" data-action="setZoneFilter collection;switchZoneTab collection"><span>📍 Пункты возврата</span><span class="zone-filter-count">7 районов · 7 пунктов</span></button>
+                <button class="zone-filter-btn btn-cars" data-layer="cars" data-action="setZoneFilter cars">
+                    <span>🚗 Автомобили</span>
+                    <span class="zone-filter-count">15 машин</span>
+                </button>
+            </div>
+
+            <div class="zones-content">
+                <div class="zones-map-wrapper fade-in">
+                    <!-- Interactive Point Verdict Badge -->
+                    <div id="zoneVerdictBox" class="zone-verdict-box" style="display:none;">
+                        <div class="zone-verdict-content">
+                            <span class="zone-verdict-icon" id="verdictIcon">📍</span>
+                            <div>
+                                <div class="zone-verdict-title" id="verdictTitle">Проверка точки на карте</div>
+                                <div class="zone-verdict-desc" id="verdictDesc">Кликните в любую точку Красноярска, чтобы узнать правила парковки и движения.</div>
+                            </div>
+                        </div>
+                        <button class="zone-verdict-close" data-action="closeVerdict">✕</button>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="zones-map">
+                        <div id="carMap"></div>
+                    </div>
+
+                    <!-- Map Legend -->
+                    <div class="map-legend">
+                        <div class="map-legend-title">
+                            <span>🗺️ Слои карты</span>
+                            <span style="color:#6b7280; font-size:0.75rem; cursor:pointer;" data-action="toggleLegend">[свернуть]</span>
+                        </div>
+                        <div id="legendItemsList">
+                            <div class="legend-item" data-action="setZoneFilter collection"><span class="collection-legend">С</span><span>Возврат авто для забора сотрудником</span></div>
+                            <div class="legend-item" data-action="setZoneFilter prohibited">
+                                <span class="legend-box prohibited"></span>
+                                <span>Где нельзя ездить (Красная зона)</span>
+                            </div>
+                            <div class="legend-item" data-action="setZoneFilter parking">
+                                <span class="legend-box parking">P</span>
+                                <span>Бесплатные парковки АвтоШер</span>
+                            </div>
+                            <div class="legend-item" data-action="setZoneFilter travel">
+                                <span class="legend-box travel"></span>
+                                <span>Граница зоны поездок</span>
+                            </div>
+                            <div style="margin-top:6px; padding-top:6px; border-top:1px solid #e5e7eb; font-size:0.75rem; font-weight:700; color:#4b5563;">
+                                Свободные автомобили:
+                            </div>
+                            <div class="legend-item" data-action="filterCarClass all">
+                                <span class="legend-marker" style="background: linear-gradient(135deg, var(--success), var(--primary), #8b5cf6, var(--accent));">★</span>
+                                <span>Все классы (15 авто)</span>
+                            </div>
+                            <div class="legend-item" data-action="filterCarClass economy">
+                                <span class="legend-marker economy">Э</span>
+                                <span>Эконом (от 8 ₽/мин)</span>
+                            </div>
+                            <div class="legend-item" data-action="filterCarClass comfort">
+                                <span class="legend-marker comfort">К</span>
+                                <span>Комфорт (от 12 ₽/мин)</span>
+                            </div>
+                            <div class="legend-item" data-action="filterCarClass business">
+                                <span class="legend-marker business">Б</span>
+                                <span>Бизнес (от 18 ₽/мин)</span>
+                            </div>
+                            <div class="legend-item" data-action="filterCarClass premium">
+                                <span class="legend-marker premium">П</span>
+                                <span>Премиум (от 28 ₽/мин)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs Info Panel -->
+                <div class="zones-info fade-in">
+                    <div class="zones-nav-tabs">
+                        <button class="zones-tab-btn active" id="tabBtn-collection" data-action="switchZoneTab collection;setZoneFilter collection">📍 Пункты возврата</button>
+                        <button class="zones-tab-btn" id="tabBtn-prohibited" data-action="switchZoneTab prohibited">⛔ Где нельзя</button>
+                        <button class="zones-tab-btn" id="tabBtn-parkings" data-action="switchZoneTab parkings">🅿️ Парковки (11)</button>
+                        <button class="zones-tab-btn" id="tabBtn-check" data-action="switchZoneTab check">⚡ Проверить</button>
+                    </div>
+
+                    <!-- Tab 1: Где оставить машину -->
+                    <div class="zones-tab-panel" id="tabPanel-prohibited">
+                        <div class="zone-card red">
+                            <div class="zone-card-top">
+                                <div class="zone-card-title">⛔ Нацпарк «Красноярские Столбы»</div>
+                                <span class="zone-card-badge red">Строго запрещено</span>
+                            </div>
+                            <div class="zone-card-desc">
+                                Особо охраняемая природная территория федерального значения. Въезд любого автотранспорта категорически запрещён законодательством РФ.
+                            </div>
+                            <div class="zone-card-fine">В учебной модели въезд запрещён. Соблюдайте дорожные знаки и правила территории.</div>
+                            <div class="zone-card-action">
+                                <button class="zone-locate-btn" data-action="focusZone stolby">🔍 Показать Столбы</button>
+                            </div>
+                        </div>
+
+                        <div class="zone-card red">
+                            <div class="zone-card-top">
+                                <div class="zone-card-title">🚷 Остров Татышев (Парк отдыха)</div>
+                                <span class="zone-card-badge red">Пешеходная зона</span>
+                            </div>
+                            <div class="zone-card-desc">
+                                Рекреационная территория, велодорожки, пляжи. Проезд автомобилей каршеринга запрещён. При попытке заезда телематика автоматически глушит двигатель.
+                            </div>
+                            <div class="zone-card-fine">В учебной модели въезд запрещён. Соблюдайте дорожные знаки и правила территории.</div>
+                            <div class="zone-card-action">
+                                <button class="zone-locate-btn" data-action="focusZone tatyshev">🔍 Остров Татышев</button>
+                            </div>
+                        </div>
+
+                        <div class="zone-card red">
+                            <div class="zone-card-top">
+                                <div class="zone-card-title">🌲 Эко-парк «Гремячая грива» / Сопка</div>
+                                <span class="zone-card-badge red">Лесопарковая зона</span>
+                            </div>
+                            <div class="zone-card-desc">
+                                Пешеходные эко-тропы и смотровые площадки Николаевской сопки. Движение авто запрещено. Оставляйте авто на парковке у пр. Свободный.
+                            </div>
+                            <div class="zone-card-fine">В учебной модели въезд запрещён. Соблюдайте дорожные знаки и правила территории.</div>
+                            <div class="zone-card-action">
+                                <button class="zone-locate-btn" data-action="focusZone gremyachaya">🔍 Гремячая грива</button>
+                            </div>
+                        </div>
+
+                        <div class="zone-card red">
+                            <div class="zone-card-top">
+                                <div class="zone-card-title">🏭 Промзона КрАЗ (РУСАЛ)</div>
+                                <span class="zone-card-badge red">Режимный объект</span>
+                            </div>
+                            <div class="zone-card-desc">
+                                Закрытая территория металлургического завода с пропускным режимом. Въезд без спецпропуска службы безопасности запрещён.
+                            </div>
+                            <div class="zone-card-fine">В учебной модели въезд запрещён. Соблюдайте дорожные знаки и правила территории.</div>
+                            <div class="zone-card-action">
+                                <button class="zone-locate-btn" data-action="focusZone kraz">🔍 Промзона КрАЗ</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Бесплатные парковки -->
+                    <div class="zones-tab-panel" id="tabPanel-parkings">
+                        <div style="font-size:0.82rem; color:rgba(255,255,255,0.7); margin-bottom:4px;">
+                            На всех партнёрских парковках стоянка для клиентов АвтоШер <strong>100% бесплатна</strong>. Шлагбаумы открываются по госномеру авто.
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_planeta">
+                            <div class="parking-info-block">
+                                <div class="parking-name">🛍️ ТРЦ «Планета»</div>
+                                <div class="parking-address">ул. 9 Мая, 77 (у входа №2 и О'КЕЙ)</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_kja">
+                            <div class="parking-info-block">
+                                <div class="parking-name">✈️ Аэропорт Красноярск (Емельяново)</div>
+                                <div class="parking-address">Парковка P1/P2 Терминал 1</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_june">
+                            <div class="parking-info-block">
+                                <div class="parking-name">🛍️ ТРЦ «Июнь»</div>
+                                <div class="parking-address">ул. Партизана Железняка, 23 (наземная)</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_railway">
+                            <div class="parking-info-block">
+                                <div class="parking-name">🚉 Ж/Д Вокзал Красноярск-Главный</div>
+                                <div class="parking-address">Привокзальная площадь, 1 линия</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_komsomoll">
+                            <div class="parking-info-block">
+                                <div class="parking-name">🛍️ ТРК «КомсоМОЛЛ» / Стрелка</div>
+                                <div class="parking-address">ул. Белинского, 8 (у Вантового моста)</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_sfu">
+                            <div class="parking-info-block">
+                                <div class="parking-name">🎓 Кампус СФУ (Политех)</div>
+                                <div class="parking-address">пр. Свободный, 79 (Конгресс-холл)</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_mira">
+                            <div class="parking-info-block">
+                                <div class="parking-name">🏛️ Площадь Мира / БКЗ</div>
+                                <div class="parking-address">пр. Мира, 2Б (исторический центр)</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_otdyha">
+                            <div class="parking-info-block">
+                                <div class="parking-name">🏟️ Остров Отдыха / Дворец спорта</div>
+                                <div class="parking-address">Остров Отдыха, 12 (у Коммунального моста)</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_krasnoyarye">
+                            <div class="parking-info-block">
+                                <div class="parking-name">🛍️ ТК «Красноярье»</div>
+                                <div class="parking-address">пр. им. газеты «Красноярский Рабочий», 120</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_bobrovy">
+                            <div class="parking-info-block">
+                                <div class="parking-name">⛷️ Фанпарк «Бобровый лог»</div>
+                                <div class="parking-address">ул. Сибирская, 92 (канатная дорога)</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                        <div class="parking-row" data-action="focusParking p_aviator">
+                            <div class="parking-info-block">
+                                <div class="parking-name">🚌 ТЦ «Авиатор» / Автовокзал</div>
+                                <div class="parking-address">ул. Аэровокзальная, 17</div>
+                            </div>
+                            <span class="parking-spots-pill">Пример парковки</span>
+                        </div>
+                    </div>
+
+                    <div class="zones-tab-panel active" id="tabPanel-collection">
+                        <div class="collection-explanation"><h3>Оставьте авто для забора службой</h3><p>Фиолетовые метки «С» — специальные пункты передачи автомобиля сотрудникам каршеринга. Пункты есть во всех семи районах Красноярска. Выберите удобный, припаркуйтесь на бесплатной парковке в отмеченном секторе и завершите аренду. Затем автомобиль заберёт сотрудник службы.</p><p>Сам выбор пункта на карте не отправляет заявку и не завершает аренду.</p><small>Пункты и границы секторов демонстрационные.</small></div>
+                        <div id="collectionPointsList" aria-live="polite">Пункты появятся после загрузки карты.</div>
+                    </div>
+                    <!-- Tab 4: Быстрая проверка адреса / точки -->
+                    <div class="zones-tab-panel" id="tabPanel-check">
+                        <div class="inspector-card">
+                            <div class="inspector-tip">
+                                Выберите популярную локацию или <strong>кликните в любое место на карте</strong>, чтобы мгновенно проверить статус: можно ли там оставить машину или это запретная зона.
+                            </div>
+                            <select class="inspector-select" id="quickLocationSelect" data-change="checkQuickLocation">
+                                <option value="">-- Выберите популярное место для проверки --</option>
+                                <option value="center">Центр города (пр. Мира / Театральная пл.)</option>
+                                <option value="vzletka">Взлётка / ТРЦ Планета</option>
+                                <option value="airport">Аэропорт Красноярск (Емельяново)</option>
+                                <option value="sfu">Кампус СФУ (пр. Свободный)</option>
+                                <option value="tatyshev">Остров Татышев (велодорожки)</option>
+                                <option value="stolby">Заповедник «Красноярские Столбы»</option>
+                                <option value="gremyachaya">Эко-парк «Гремячая грива»</option>
+                                <option value="kraz">Промзона КрАЗ (РУСАЛ)</option>
+                                <option value="pashenny">Микрорайон Пашенный (Правый берег)</option>
+                                <option value="solnechny">Микрорайон Солнечный</option>
+                                <option value="divnogorsk">Дивногорск (Набережная)</option>
+                            </select>
+                            <div id="inspectorResultBox" class="inspector-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+        <div class="container">
+            <h2 class="section-title fade-in">Частые вопросы</h2>
+            <p class="section-subtitle fade-in">Ответы на популярные вопросы наших клиентов</p>
+            <div class="faq-list">
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-action="toggleFaq">
+                        Что нужно для регистрации?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Для регистрации вам понадобятся: паспорт РФ, водительское удостоверение (стаж от 2 лет), банковская карта для оплаты. Возраст — от 21 года. Верификация занимает около 5 минут.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-action="toggleFaq">
+                        Входит ли бензин в стоимость?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Да! Топливо уже включено в тариф. В каждом автомобиле есть топливная карта в бардачке. Вы можете заправляться на любых АЗС партнёров бесплатно.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-action="toggleFaq">
+                        Что делать, если произошло ДТП?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            В первую очередь — не паникуйте. Все автомобили застрахованы по КАСКО и ОСАГО. Позвоните в нашу поддержку 24/7 по номеру +7 (391) 200-00-00, мы поможем оформить все документы.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-action="toggleFaq">
+                        Можно ли выехать за пределы Красноярска?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Да, вы можете выезжать за пределы города, но завершить поездку нужно в отмеченном пункте возврата автомобиля. Для поездок за город рекомендуем суточный тариф.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-action="toggleFaq">
+                        Как работает бонусная программа?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            За каждую поездку вы получаете бонусные баллы: 1 балл = 1 ₽, потраченный на поездку. Баллы можно обменять на бесплатные минуты или скидку на следующие поездки. 1000 баллов = 50 минут бесплатно!
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <div class="faq-question" data-action="toggleFaq">
+                        Есть ли залог при аренде?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Нет, мы не требуем залог. Оплата происходит автоматически с привязанной банковской карты по факту завершённой поездки. Прозрачно и без скрытых платежей.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section" id="contacts" style="background: var(--gray-light);">
+        <div class="container">
+            <h2 class="section-title fade-in">Контакты</h2>
+            <p class="section-subtitle fade-in">Свяжитесь с нами любым удобным способом</p>
+            <div class="contacts-grid">
+                <div class="contact-form fade-in">
+                    <h3>Напишите нам</h3>
+                    <p>Мы ответим в течение 30 минут</p>
+                    <form data-submit="submitContact">
+                        <div class="form-group">
+                            <input type="text" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Телефон" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Ваше сообщение..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Отправить сообщение</button>
+                    </form>
+                </div>
+                <div class="contact-info fade-in">
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">📞</div>
+                        <div class="contact-info-text">
+                            <h4>Телефон</h4>
+                            <p><a href="tel:+73912000000">+7 (391) 200-00-00</a></p>
+                            <p>Круглосуточно, без выходных</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">📧</div>
+                        <div class="contact-info-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@autosher24.ru">info@autosher24.ru</a></p>
+                            <p>Ответим в течение часа</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">📍</div>
+                        <div class="contact-info-text">
+                            <h4>Офис</h4>
+                            <p>г. Красноярск, пр. Мира, 105<br>БЦ «Красноярский», офис 312</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">⏰</div>
+                        <div class="contact-info-text">
+                            <h4>Режим работы</h4>
+                            <p>Офис: Пн-Пт 9:00 - 20:00<br>Сервис: 24/7 без выходных</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon">💬</div>
+                        <div class="contact-info-text">
+                            <h4>Мессенджеры</h4>
+                            <p>Telegram, WhatsApp, Viber<br><a href="#">@autosher24</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">🚗</div>
+                        АвтоШер
+                    </div>
+                    <p>Каршеринг в Красноярске — современный и удобный способ передвижения по городу. Более 500 автомобилей для ваших поездок.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Telegram">💬</a>
+                        <a href="#" title="VK">📘</a>
+                        <a href="#" title="Instagram">📸</a>
+                        <a href="#" title="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <a href="#cars">Автомобили</a>
+                    <a href="#pricing">Тарифы</a>
+                    <a href="#how">Как это работает</a>
+                    <a href="#zones">Зона покрытия</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Документы</h4>
+                    <a href="#">Пользовательское соглашение</a>
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Правила аренды</a>
+                    <a href="#">Страховка</a>
+                    <a href="#">Оферта</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="tel:+73912000000">+7 (391) 200-00-00</a>
+                    <a href="mailto:info@autosher24.ru">info@autosher24.ru</a>
+                    <a href="#">г. Красноярск, пр. Мира, 105</a>
+                    <a href="#">Пн-Пт 9:00 - 20:00</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 АвтоШер Красноярск. Все права защищены.</span>
+                <span>ИНН 2465000000 | ОГРН 1234567890123</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal-overlay" id="modal-login">
+        <div class="modal">
+            <button class="modal-close" data-action="closeModal login">✕</button>
+            <h2>Вход в аккаунт</h2>
+            <p>Введите данные для входа</p>
+            <form data-submit="submitLogin">
+                <div class="form-group"><input type="email" id="loginEmail" placeholder="Email" required></div>
+                <div class="form-group"><input type="password" id="loginPass" placeholder="Пароль" required></div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+            <p class="modal-note">Нет аккаунта? <a href="#" data-action="switchModal login register" style="color:var(--primary)">Зарегистрироваться</a></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-register">
+        <div class="modal">
+            <button class="modal-close" data-action="closeModal register">✕</button>
+            <div id="registerForm">
+                <h2>Регистрация</h2>
+                <p>Создайте аккаунт и начните пользоваться каршерингом</p>
+                <form data-submit="submitRegister">
+                    <div class="form-group"><input type="text" id="regName" placeholder="Имя и фамилия" required></div>
+                    <div class="form-group"><input type="tel" placeholder="Телефон" required></div>
+                    <div class="form-group"><input type="email" id="regEmail" placeholder="Email" required></div>
+                    <div class="form-group"><input type="password" id="regPass" placeholder="Пароль (минимум 6 символов)" required minlength="6"></div>
+                    <div class="form-group"><input type="date" placeholder="Дата рождения" required></div>
+                    <div class="form-group"><input type="text" placeholder="Номер водительского удостоверения" required></div>
+                    <button type="submit" class="btn btn-accent">Зарегистрироваться</button>
+                </form>
+                <p class="modal-note">Регистрируясь, вы принимаете <a href="#" style="color:var(--primary);">условия использования</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-book">
+        <div class="modal">
+            <button class="modal-close" data-action="closeModal book">✕</button>
+            <div id="bookForm">
+                <h2>Бронирование</h2>
+                <p>Выберите автомобиль и дату</p>
+                <form data-submit="submitBooking">
+                    <div class="form-group"><input type="text" id="bookName" placeholder="Ваше имя" required></div>
+                    <div class="form-group"><input type="tel" id="bookPhone" placeholder="Телефон" required></div>
+                    <div class="form-group">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--gray); margin-bottom:6px; display:block;">АВТОМОБИЛЬ</label>
+                        <select id="bookCar" required>
+                            <option value="">— Выберите автомобиль —</option>
+                            <!-- Опции заполняет cars-ui.js из GET /api/cars. / Options are filled by cars-ui.js from GET /api/cars. -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--gray); margin-bottom:6px; display:block;">ТИП ТАРИФА</label>
+                        <select id="bookTariff" required>
+                            <option value="minute">Поминутный — от 8 ₽/мин</option>
+                            <option value="hour">Пакет 2 часа</option>
+                            <option value="day">Суточный</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--gray); margin-bottom:6px; display:block;">ДАТА НАЧАЛА</label>
+                        <input type="datetime-local" id="bookDate" required>
+                    </div>
+                    <div class="form-group"><input type="text" placeholder="Адрес подачи"></div>
+                    <button type="submit" class="btn btn-primary">Забронировать авто</button>
+                </form>
+                <p class="modal-note">Бронирование бесплатно. Оплата при завершении поездки.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-info">
+        <div class="modal">
+            <button class="modal-close" data-action="closeModal info">✕</button>
+            <div id="infoContent"></div>
+        </div>
+    </div>
+
+    <!-- ACTIVE RIDE -->
+    <div class="ride-overlay" id="rideOverlay">
+        <div class="ride-panel">
+            <button class="ride-close" data-action="closeRide">✕</button>
+            <div class="ride-topbar">
+                <div>
+                    <span class="ride-live-dot"></span> ПОЕЗДКА ИДЁТ
+                </div>
+                <span id="rideBookingId">#000000</span>
+            </div>
+            <div class="ride-car">
+                <div class="ride-car-emoji" id="rideCarEmoji">🚗</div>
+                <div>
+                    <h2 id="rideCarName">Hyundai Solaris</h2>
+                    <p id="rideCarClass">Эконом-класс</p>
+                </div>
+            </div>
+            <div class="ride-timer-card">
+                <span>Время поездки</span>
+                <strong id="rideTimer">00:00:00</strong>
+                <small id="rideStartedAt">Начата только что</small>
+            </div>
+            <div class="ride-stats">
+                <div><span>💳 Стоимость</span><strong id="rideCost">0 ₽</strong></div>
+                <div><span>⛽ Топливо</span><strong id="rideFuel">78%</strong></div>
+                <div><span>📍 Зона</span><strong>Красноярск</strong></div>
+            </div>
+            <div class="ride-map-placeholder">
+                <div class="ride-map-grid"></div>
+                <div class="ride-location-pin">📍</div>
+                <div class="ride-map-label">Вы находитесь в зоне поездки</div>
+            </div>
+            <div class="ride-actions">
+                <label class="ride-return" for="rideReturnPoint">Где сейчас автомобиль
+                    <select class="inspector-select" id="rideReturnPoint">
+                        <option value="">📡 Определить по GPS этого устройства</option>
+                    </select>
+                </label>
+                <button class="btn btn-info" data-action="toggleRideLock" id="rideLockBtn">🔓 Закрыть авто</button>
+                <button class="btn btn-danger ride-end-btn" data-action="finishRide">Завершить поездку</button>
+            </div>
+            <p class="ride-hint">Перед завершением убедитесь, что автомобиль припаркован в отмеченном пункте возврата.</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard-overlay" id="dashboardOverlay">
+        <div class="dashboard-container">
+            <button class="dashboard-close" data-action="closeDashboard">✕</button>
+            <div class="dashboard-header">
+                <h2>Личный кабинет</h2>
+                <div class="dashboard-user">
+                    <div class="avatar-lg" id="dashAvatar">👤</div>
+                    <div>
+                        <div style="font-weight:800; font-size:1.2rem;" id="dashName">Гость</div>
+                        <div style="color:var(--gray); font-size:0.9rem;" id="dashEmail">email@example.com</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-action="switchTab profile">Профиль</button>
+                <button class="tab-btn" data-action="switchTab bookings">Мои поездки</button>
+                <button class="tab-btn" data-action="switchTab newbook">Забронировать</button>
+            </div>
+            <div class="tab-content active" id="tab-profile">
+                <h3 style="margin-bottom:16px;">Ваши данные</h3>
+                <div style="background:var(--gray-light); padding:20px; border-radius:12px; margin-bottom:16px;">
+                    <p style="margin:8px 0;"><strong>Имя:</strong> <span id="profName">-</span></p>
+                    <p style="margin:8px 0;"><strong>Email:</strong> <span id="profEmail">-</span></p>
+                    <p style="margin:8px 0;"><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+                    <p style="margin:8px 0;"><strong>ВУ:</strong> 24 01 123456</p>
+                </div>
+                <p style="color:var(--gray); font-size:0.9rem;">Статус: <span style="color:var(--success); font-weight:700;">✅ Подтверждено</span></p>
+            </div>
+            <div class="tab-content" id="tab-bookings">
+                <h3 style="margin-bottom:16px;">История бронирований</h3>
+                <div id="bookingsList"></div>
+            </div>
+            <div class="tab-content" id="tab-newbook">
+                <h3 style="margin-bottom:16px;">Быстрая бронь</h3>
+                <form data-submit="submitQuickBook">
+                    <div class="form-group">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--gray); margin-bottom:6px; display:block;">АВТОМОБИЛЬ</label>
+                        <select id="dashCarSelect" required style="width:100%; padding:12px; border:2px solid #e5e7eb; border-radius:10px;">
+                            <option value="">— Выберите автомобиль —</option>
+                            <!-- Опции заполняет cars-ui.js из GET /api/cars. / Options are filled by cars-ui.js from GET /api/cars. -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--gray); margin-bottom:6px; display:block;">ТИП ТАРИФА</label>
+                        <select id="dashTariffSelect" style="width:100%; padding:12px; border:2px solid #e5e7eb; border-radius:10px;">
+                            <option value="minute">Поминутно</option>
+                            <option value="hour">Пакет 2 часа</option>
+                            <option value="day">Суточно</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--gray); margin-bottom:6px; display:block;">ДАТА НАЧАЛА</label>
+                        <input type="datetime-local" id="dashDate" style="width:100%; padding:12px; border:2px solid #e5e7eb; border-radius:10px;" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Забронировать сейчас</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST & SCROLL TOP -->
+     <div class="toast" id="toast"><span id="toastIcon">✓</span><span id="toastText">Успешно!</span></div>
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<!-- ===== ЧАТ ПОДДЕРЖКИ (БОТ) ===== -->
+<div id="supportWidget" style="position: fixed; bottom: 30px; right: 100px; z-index: 2147483647 !important; pointer-events: auto; font-family: 'Segoe UI', sans-serif;">
+
+   <!-- Окно чата (по умолчанию скрыто) -->
+<div id="chatWindow" style="display: none; position: fixed; top: 75px; right: 20px; width: 360px; height: 500px; background: #f9fafb; border-radius: 20px; box-shadow: 0 15px 50px rgba(0,0,0,0.25); flex-direction: column; overflow: hidden; border: none; z-index: 2147483647; animation: slideDown 0.3s ease-out;">
+
+    <!-- Красивая шапка чата -->
+    <div style="background: linear-gradient(135deg, #1a73e8 0%, #1557b0 100%); color: white; padding: 16px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative; z-index: 2;">
+        <div style="width: 44px; height: 44px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; border: 2px solid rgba(255,255,255,0.4); box-shadow: 0 0 10px rgba(255,255,255,0.2); flex-shrink: 0;">
+            🤖
+        </div>
+        <div style="flex: 1;">
+            <div style="font-weight: 800; font-size: 1.05rem; letter-spacing: 0.3px; margin-bottom: 2px;">Помощник</div>
+            <div style="font-size: 0.75rem; color: rgba(255,255,255,0.8); display: flex; align-items: center; gap: 5px;">
+                <span style="display: inline-block; width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 0 3px rgba(16,185,129,0.3); animation: pulse-status 2s infinite;"></span>
+                Онлайн
+            </div>
+        </div>
+        <button type="button" id="chatCloseBtn" style="background: rgba(255,255,255,0.1); border: none; color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s; font-size: 1.2rem; line-height: 1;">
+            ✕
+        </button>
+    </div>
+
+    <!-- Блок с сообщениями -->
+    <div id="chatMessages" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f9fafb;">
+
+        <!-- Приветствие бота -->
+        <div class="message bot-message">
+            <div style="background: white; padding: 12px 16px; border-radius: 16px; border-bottom-left-radius: 4px; font-size: 0.9rem; border: 1px solid #e5e7eb; align-self: flex-start; max-width: 85%; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                Здравствуйте! Я виртуальный помощник АвтоШер. Чем могу помочь?
+            </div>
+        </div>
+
+        <!-- Кнопки быстрых ответов -->
+        <div id="chatQuickReplies" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;">
+            <button type="button" class="quick-reply-btn" data-action="handleQuickReply Как арендовать автомобиль?">🚗 Как арендовать?</button>
+            <button type="button" class="quick-reply-btn" data-action="handleQuickReply Где находятся парковки?">🅿️ Где парковки?</button>
+            <button type="button" class="quick-reply-btn" data-action="handleQuickReply Какие у вас тарифы?">💰 Тарифы</button>
+            <button type="button" class="quick-reply-btn" data-action="handleQuickReply Что делать при ДТП?">🚨 ДТП</button>
+            <button type="button" class="quick-reply-btn" data-action="handleQuickReply Связаться с оператором">👤 Оператор</button>
+        </div>
+    </div>
+
+    <!-- Поле ввода -->
+    <div style="display: flex; padding: 12px 16px; background: white; border-top: 1px solid #e5e7eb; gap: 10px;">
+        <input type="text" id="chatInput" placeholder="Введите сообщение..." style="flex: 1; padding: 10px 16px; border: 1px solid #e5e7eb; border-radius: 30px; font-size: 0.9rem; outline: none; background: #f3f4f6; transition: border-color 0.2s;" onfocus="this.style.borderColor='#1a73e8'; this.style.background='white';" onblur="this.style.borderColor='#e5e7eb'; this.style.background='#f3f4f6';">
+        <button type="button" id="chatSendBtn" style="width: 42px; height: 42px; border-radius: 50%; background: #1a73e8; color: white; border: none; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            ➤
+        </button>
+        </div>
+    </div>
+</div>
+<!-- Leaflet JS (карта / map) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!--
+        Клиентский JavaScript разделён на три слоя и подключается в порядке зависимостей:
+        Client-side JavaScript is split into three layers, loaded in dependency order:
+          data/     — Data: HTTP-запросы к REST API / HTTP requests to the REST API
+          services/ — Logic: состояние и бизнес-правила клиента / client state and business rules
+          ui/       — Presentation: работа с DOM / DOM rendering and event handlers
+          main.js   — точка входа: инициализация страницы / entry point: page initialisation
+    -->
+    <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

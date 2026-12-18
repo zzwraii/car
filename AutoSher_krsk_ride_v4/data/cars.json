@@ -1,0 +1,482 @@
+{
+  "cars": [
+    {
+      "name": "Hyundai Solaris",
+      "classKey": "economy",
+      "image": "solaris.png",
+      "badgeLabel": "Эконом",
+      "cardBadgeClass": "economy",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🚗",
+      "class": "Эконом-класс",
+      "badgeClass": "badge-economy",
+      "year": 2023,
+      "engine": "1.6 л, 123 л.с.",
+      "transmission": "Автомат (6AT)",
+      "fuel": "Бензин АИ-92",
+      "consumption": "6.0 л/100км",
+      "trunk": "480 л",
+      "acceleration": "10.3 сек (0-100)",
+      "pricePerMin": 8,
+      "priceHour": 390,
+      "priceDay": 2100,
+      "features": [
+        "Кондиционер",
+        "Bluetooth",
+        "USB",
+        "Подогрев сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (6 шт.)",
+        "Камера заднего вида"
+      ],
+      "locations": [
+        [
+          56.0184,
+          92.8672
+        ],
+        [
+          56.0145,
+          92.8789
+        ]
+      ]
+    },
+    {
+      "name": "Kia Rio",
+      "classKey": "economy",
+      "image": "rio.png",
+      "badgeLabel": "Эконом",
+      "cardBadgeClass": "economy",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🚗",
+      "class": "Эконом-класс",
+      "badgeClass": "badge-economy",
+      "year": 2023,
+      "engine": "1.6 л, 123 л.с.",
+      "transmission": "Автомат (6AT)",
+      "fuel": "Бензин АИ-92",
+      "consumption": "6.0 л/100км",
+      "trunk": "480 л",
+      "acceleration": "10.3 сек (0-100)",
+      "pricePerMin": 8,
+      "priceHour": 390,
+      "priceDay": 2100,
+      "features": [
+        "Кондиционер",
+        "Bluetooth",
+        "USB",
+        "Подогрев сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (6 шт.)",
+        "Камера заднего вида"
+      ],
+      "locations": [
+        [
+          56.0156,
+          92.8598
+        ]
+      ]
+    },
+    {
+      "name": "Volkswagen Polo",
+      "classKey": "economy",
+      "image": "polo.png",
+      "badgeLabel": "Эконом",
+      "cardBadgeClass": "economy",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🚗",
+      "class": "Эконом-класс",
+      "badgeClass": "badge-economy",
+      "year": 2023,
+      "engine": "1.6 л, 110 л.с.",
+      "transmission": "Автомат (6AT)",
+      "fuel": "Бензин АИ-92",
+      "consumption": "5.8 л/100км",
+      "trunk": "530 л",
+      "acceleration": "10.5 сек (0-100)",
+      "pricePerMin": 9,
+      "priceHour": 430,
+      "priceDay": 2350,
+      "features": [
+        "Кондиционер",
+        "Bluetooth",
+        "USB",
+        "Подогрев сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (6 шт.)",
+        "Датчик дождя"
+      ],
+      "locations": [
+        [
+          56.0223,
+          92.8745
+        ]
+      ]
+    },
+    {
+      "name": "Skoda Octavia",
+      "classKey": "comfort",
+      "image": "octavia.png",
+      "badgeLabel": "Популярный",
+      "cardBadgeClass": "popular",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🚙",
+      "class": "Комфорт-класс",
+      "badgeClass": "badge-comfort",
+      "year": 2023,
+      "engine": "1.4 TSI, 150 л.с.",
+      "transmission": "Автомат (DSG)",
+      "fuel": "Бензин АИ-95",
+      "consumption": "6.5 л/100км",
+      "trunk": "600 л",
+      "acceleration": "8.4 сек (0-100)",
+      "pricePerMin": 12,
+      "priceHour": 580,
+      "priceDay": 3150,
+      "features": [
+        "Климат-контроль",
+        "Bluetooth",
+        "USB-C",
+        "Подогрев сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (9 шт.)",
+        "Камера заднего вида",
+        "Парктроники",
+        "LED-фары"
+      ],
+      "locations": [
+        [
+          56.0198,
+          92.8634
+        ],
+        [
+          56.0267,
+          92.8612
+        ]
+      ]
+    },
+    {
+      "name": "Mazda 3",
+      "classKey": "comfort",
+      "image": "mazda3.png",
+      "badgeLabel": "Популярный",
+      "cardBadgeClass": "popular",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🚙",
+      "class": "Комфорт-класс",
+      "badgeClass": "badge-comfort",
+      "year": 2023,
+      "engine": "2.0 л, 150 л.с.",
+      "transmission": "Автомат (6AT)",
+      "fuel": "Бензин АИ-95",
+      "consumption": "6.8 л/100км",
+      "trunk": "444 л",
+      "acceleration": "9.0 сек (0-100)",
+      "pricePerMin": 13,
+      "priceHour": 620,
+      "priceDay": 3400,
+      "features": [
+        "Климат-контроль",
+        "Bluetooth",
+        "USB",
+        "Подогрев сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (6 шт.)",
+        "Камера заднего вида",
+        "Парктроники",
+        "LED-фары"
+      ],
+      "locations": [
+        [
+          56.0167,
+          92.8712
+        ]
+      ]
+    },
+    {
+      "name": "Toyota Corolla",
+      "classKey": "comfort",
+      "image": "corolla.png",
+      "badgeLabel": "Популярный",
+      "cardBadgeClass": "popular",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🚙",
+      "class": "Комфорт-класс",
+      "badgeClass": "badge-comfort",
+      "year": 2023,
+      "engine": "1.6 л, 122 л.с.",
+      "transmission": "Вариатор (CVT)",
+      "fuel": "Бензин АИ-92",
+      "consumption": "6.2 л/100км",
+      "trunk": "470 л",
+      "acceleration": "10.8 сек (0-100)",
+      "pricePerMin": 13,
+      "priceHour": 620,
+      "priceDay": 3400,
+      "features": [
+        "Климат-контроль",
+        "Bluetooth",
+        "USB",
+        "Подогрев сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (7 шт.)",
+        "Камера заднего вида",
+        "Парктроники"
+      ],
+      "locations": [
+        [
+          56.0245,
+          92.8689
+        ]
+      ]
+    },
+    {
+      "name": "BMW 3 Series",
+      "classKey": "business",
+      "image": "bmw3.png",
+      "badgeLabel": "Бизнес",
+      "cardBadgeClass": "premium",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🚘",
+      "class": "Бизнес-класс",
+      "badgeClass": "badge-business",
+      "year": 2023,
+      "engine": "2.0 Turbo, 184 л.с.",
+      "transmission": "Автомат (8AT)",
+      "fuel": "Бензин АИ-95",
+      "consumption": "7.5 л/100км",
+      "trunk": "480 л",
+      "acceleration": "7.1 сек (0-100)",
+      "pricePerMin": 18,
+      "priceHour": 860,
+      "priceDay": 4700,
+      "features": [
+        "Климат-контроль 2-зонный",
+        "Bluetooth",
+        "USB-C",
+        "Подогрев сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (8 шт.)",
+        "Камера заднего вида",
+        "Парктроники",
+        "LED-фары",
+        "Кожаный салон",
+        "Навигация"
+      ],
+      "locations": [
+        [
+          56.0176,
+          92.8623
+        ],
+        [
+          56.0134,
+          92.8534
+        ]
+      ]
+    },
+    {
+      "name": "Mercedes-Benz C-Class",
+      "classKey": "business",
+      "image": "mercedes-c.png",
+      "badgeLabel": "Бизнес",
+      "cardBadgeClass": "premium",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🚘",
+      "class": "Бизнес-класс",
+      "badgeClass": "badge-business",
+      "year": 2023,
+      "engine": "2.0 Turbo, 204 л.с.",
+      "transmission": "Автомат (9G-Tronic)",
+      "fuel": "Бензин АИ-95",
+      "consumption": "7.8 л/100км",
+      "trunk": "455 л",
+      "acceleration": "7.3 сек (0-100)",
+      "pricePerMin": 20,
+      "priceHour": 960,
+      "priceDay": 5250,
+      "features": [
+        "Климат-контроль 2-зонный",
+        "Bluetooth",
+        "USB-C",
+        "Подогрев сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (9 шт.)",
+        "Камера заднего вида",
+        "Парктроники",
+        "LED-фары",
+        "Кожаный салон",
+        "Навигация",
+        "Ambient подсветка"
+      ],
+      "locations": [
+        [
+          56.0211,
+          92.8756
+        ]
+      ]
+    },
+    {
+      "name": "BMW 5 Series",
+      "classKey": "premium",
+      "image": "bmw5.png",
+      "badgeLabel": "Премиум",
+      "cardBadgeClass": "premium",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🏎️",
+      "class": "Премиум-класс",
+      "badgeClass": "badge-premium",
+      "year": 2023,
+      "engine": "2.0 Turbo, 252 л.с.",
+      "transmission": "Автомат (8AT)",
+      "fuel": "Бензин АИ-95",
+      "consumption": "8.5 л/100км",
+      "trunk": "530 л",
+      "acceleration": "6.2 сек (0-100)",
+      "pricePerMin": 28,
+      "priceHour": 1340,
+      "priceDay": 7350,
+      "features": [
+        "Климат-контроль 4-зонный",
+        "Bluetooth",
+        "USB-C",
+        "Подогрев/вентиляция сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (10 шт.)",
+        "Камера 360°",
+        "Парктроники",
+        "LED-фары Matrix",
+        "Кожаный салон Nappa",
+        "Навигация",
+        "Harman Kardon аудио",
+        "Панорамная крыша"
+      ],
+      "locations": [
+        [
+          56.0189,
+          92.8645
+        ]
+      ]
+    },
+    {
+      "name": "Audi A6",
+      "classKey": "premium",
+      "image": "audi-a6.png",
+      "badgeLabel": "Премиум",
+      "cardBadgeClass": "premium",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Бензин",
+      "seats": 5,
+      "emoji": "🏎️",
+      "class": "Премиум-класс",
+      "badgeClass": "badge-premium",
+      "year": 2023,
+      "engine": "2.0 TFSI, 245 л.с.",
+      "transmission": "Автомат (7 S-tronic)",
+      "fuel": "Бензин АИ-95",
+      "consumption": "8.2 л/100км",
+      "trunk": "530 л",
+      "acceleration": "6.5 сек (0-100)",
+      "pricePerMin": 30,
+      "priceHour": 1440,
+      "priceDay": 7900,
+      "features": [
+        "Климат-контроль 4-зонный",
+        "Bluetooth",
+        "USB-C",
+        "Подогрев/вентиляция сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (10 шт.)",
+        "Камера 360°",
+        "Парктроники",
+        "LED-фары Matrix",
+        "Кожаный салон Valcona",
+        "Навигация MMI",
+        "Bang & Olufsen аудио",
+        "Панорамная крыша"
+      ],
+      "locations": [
+        [
+          56.0234,
+          92.8701
+        ],
+        [
+          56.0289,
+          92.8823
+        ]
+      ]
+    },
+    {
+      "name": "Mercedes-Benz GLE",
+      "classKey": "premium",
+      "image": "mercedes-gle.png",
+      "badgeLabel": "Премиум",
+      "cardBadgeClass": "premium",
+      "shortTransmission": "АКПП",
+      "shortFuel": "Дизель",
+      "seats": 5,
+      "emoji": "🚐",
+      "class": "Премиум SUV",
+      "badgeClass": "badge-premium",
+      "year": 2023,
+      "engine": "2.0 Diesel, 272 л.с.",
+      "transmission": "Автомат (9G-Tronic)",
+      "fuel": "Дизель",
+      "consumption": "9.5 л/100км",
+      "trunk": "630 л",
+      "acceleration": "6.8 сек (0-100)",
+      "pricePerMin": 35,
+      "priceHour": 1680,
+      "priceDay": 9200,
+      "features": [
+        "Климат-контроль 4-зонный",
+        "Bluetooth",
+        "USB-C",
+        "Подогрев/вентиляция/массаж сидений",
+        "ABS",
+        "ESP",
+        "Подушки безопасности (12 шт.)",
+        "Камера 360°",
+        "Парктроники",
+        "LED-фары Multibeam",
+        "Кожаный салон Nappa",
+        "Навигация",
+        "Burmester аудио",
+        "Панорамная крыша",
+        "Пневмоподвеска"
+      ],
+      "locations": [
+        [
+          56.0162,
+          92.8667
+        ]
+      ]
+    }
+  ]
+}
